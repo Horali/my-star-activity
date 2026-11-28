@@ -5,7 +5,9 @@
   "main": "index.js",
   "scripts": {
     "start": "node --env-file=.env index.js",
-    "dry": "node --env-file-if-exists=.env index.js --dry"
+    "dry": "node --env-file-if-exists=.env index.js --dry",
+    "build:horali": "node horali/build.mjs",
+    "dry:horali": "cd horali && go run . --dry"
   },
   "type": "module",
   "dependencies": {
