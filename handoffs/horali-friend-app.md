@@ -1,6 +1,8 @@
 Status: waiting
-Needs user: Make the "with Horali" Discord app, give its Application ID, pick the default status line, the friend's ID. Horaya was offline on 2026-11-29 (web address timed out).
-Updated: 2026-11-29 01:10
+Needs user: Solve the hCaptcha for the "with Horali" app (Chrome, Developer Portal). Paste the Horali lines into the Wispbyte `.env` when the node is back.
+Updated: 2026-11-29 01:30
+Friend ID: 259945602018705408. Default status: "Just vibing" (changeable with /horali status).
+Horaya down: Wispbyte node FREE-EU-RO-15 is offline (their outage). Panel power/console/files do not work until it is back.
 Agent: Claude desktop app, Opus 5.5
 Touches: DiscordBot (Horali/Horaya-Bot): horali.py, bot.py, tests/test_horali.py, README.md
 
