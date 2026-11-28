@@ -1,9 +1,6 @@
 Status: waiting
-Needs user: OK to stop My Star for a moment (Discord shows only one app card; My Star hides Horali on the user's PC). Paste the Horali lines into the Wispbyte `.env` when the node is back.
-App: "with Horali", ID 1576303556221468762 (in `.env` as HORALI_CLIENT_ID), icon = Horali's avatar. Local test: Horali.exe connected, Horaya local said on, "Card on" with no Discord error, but the profile shows only "with my_star".
-Updated: 2026-11-29 01:30
-Friend ID: 259945602018705408. Default status: "Just vibing" (changeable with /horali status).
-Horaya down: Wispbyte node FREE-EU-RO-15 is offline (their outage). Panel power/console/files do not work until it is back.
+Needs user: When the Wispbyte node is back, paste the 3 Horali lines into the Horaya `.env` (Files tab) and say so.
+Updated: 2026-11-29 01:40
 Agent: Claude desktop app, Opus 5.5
 Touches: DiscordBot (Horali/Horaya-Bot): horali.py, bot.py, tests/test_horali.py, README.md
 
@@ -14,26 +11,30 @@ They control it with Horaya's `/horali`, the same as `/mystar`. All hard setup s
 
 ## Current state
 
-- Horaya: `/horali` and `GET /horali/<id>` are done, tested (8 tests) and pushed. Not deployed (no restart yet).
-- This repo: `horali/` (Go app, `build.mjs`, `README.md`, `FRIEND.md`), `npm run build:horali`, `npm run dry:horali`.
-- Tested on the user's PC with a fake app ID: hidden, install + Run entry, one copy only, uninstall, RPC pipe
-  handshake (Discord answered "Invalid Client ID", as expected). `--dry` against a local Flask copy of horali.py.
-- Repo `.env` has `HORALI_KEY` (generated) and an empty `HORALI_CLIENT_ID`.
+- Discord app "with Horali": ID 1576303556221468762 (`.env` HORALI_CLIENT_ID), icon = Horali's avatar.
+- Friend ID: 259945602018705408. Default status: "Just vibing".
+- Horaya: `/horali` and `GET /horali/<id>` done, 8 tests, pushed. Not live: Wispbyte node FREE-EU-RO-15 is
+  offline (their outage, 2026-11-29). Panel power/console/files do not work until it is back.
+- Host `.env` lines (not pasted yet): `HORALI_KEY=<repo .env value>`,
+  `HORALI_USERS=371275541862678528,259945602018705408`, `HORALI_DEFAULT_STATUS=Just vibing`.
+- Local test on the user's PC passed: card "with Horali / Horali / Just vibing" with the avatar showed on the
+  user's profile; status change and power off worked. Test copy removed. My Star was restarted.
+- `dist/Horali.exe` is built with the real app ID, Horaya URL and key. Do not send it before Horaya is live.
 
 ## Next steps
 
-1. User gives the Application ID. Put it in `.env` as `HORALI_CLIENT_ID`. Run `npm run build:horali`.
-2. Card test before any deploy: run a local Flask with `horali.register_web` (HORALI_KEY = the `.env` value,
-   HORALI_USERS = 371275541862678528), build with `HORAYA_URL=http://127.0.0.1:5055`, run it, `horali.run(...)` on.
-3. Ask the user, then add to Wispbyte `.env`: `HORALI_KEY`, `HORALI_USERS` (user's ID first), `HORALI_DEFAULT_STATUS`.
-   Restart Horaya. Rebuild with the real `HORAYA_URL`. Test `/horali power:on`, `status`, `power:off`.
-4. Add the friend's ID to `HORALI_USERS`. Send `dist/Horali.exe` and `horali/FRIEND.md`.
+1. After the paste: Start/Restart Horaya in the Wispbyte panel. Check the log for "Synced N slash command(s)".
+2. `curl <HORAYA_URL>/horali/371275541862678528` with `X-Horali-Key` must answer 200 with the real profile.
+3. The user runs `/horali` (no options) in Discord: it must say "Horali activity is off".
+4. Tell the user to send `dist/Horali.exe` and the steps in `horali/FRIEND.md` to the friend.
 5. When done: remove this file and its line in `HANDOFF.md`; move lasting facts to `HANDOFF.md`.
 
 ## Open problems
 
 - Unsigned `.exe`: SmartScreen warning; the friend clicks "More info > Run anyway". Antivirus can flag it.
-- The app icon (voice-channel icon) is set by hand; no icon sync.
+- Discord shows one app card: the one that changed last. On the user's PC, My Star and Claude Code RPC compete.
+  Not a problem for the friend.
+- My Star starts with the card off while Horaya is offline (it waits for Horaya's answer).
 
 ## Decisions and lessons (keep)
 
