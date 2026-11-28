@@ -194,9 +194,15 @@ func uninstall() error {
 	if err := removeRunEntry(); err != nil {
 		return err
 	}
+	messageBox(removeText, mbIconInfo) // before the delete: this .exe must end first
 	// This .exe may be the one in the folder, so a short hidden cmd deletes the folder after we quit.
-	cmd := exec.Command("cmd", "/c", "ping -n 3 127.0.0.1 >nul & rmdir /s /q \""+installDir()+"\"")
-	cmd.SysProcAttr = &syscall.SysProcAttr{HideWindow: true, CreationFlags: 0x08000000} // CREATE_NO_WINDOW
+	cmd := exec.Command("cmd.exe")
+	cmd.SysProcAttr = &syscall.SysProcAttr{
+		// A raw command line: Go's own quoting uses \" and cmd.exe does not read that.
+		CmdLine:       `cmd.exe /c ping -n 3 127.0.0.1 >nul & rmdir /s /q "` + installDir() + `"`,
+		HideWindow:    true,
+		CreationFlags: 0x08000000, // CREATE_NO_WINDOW
+	}
 	return cmd.Start()
 }
 
@@ -228,13 +234,14 @@ func lock() bool {
 // ---- the card loop ----
 
 var (
-	mu        sync.Mutex // step() and "quit" both use the link
-	rpc       *rpcConn
-	shown     bool
-	lastSent  string
-	lastRev   = -1
-	wantOn    bool
-	lastState *horayaState
+	mu          sync.Mutex // step() and "quit" both use the link
+	rpc         *rpcConn
+	shown       bool
+	lastSent    string
+	lastRev     = -1
+	wantOn      bool
+	lastState   *horayaState
+	lastConnErr string
 )
 
 func clearOnExit() {
@@ -256,8 +263,13 @@ func step() {
 	if rpc == nil {
 		c, err := connectRPC(clientID)
 		if err != nil {
-			return // Discord is not open yet; try again next tick
+			if err.Error() != lastConnErr { // log each new reason one time, not every 15 seconds
+				log.Printf("Cannot connect to Discord yet: %v", err)
+				lastConnErr = err.Error()
+			}
+			return // try again next tick
 		}
+		lastConnErr = ""
 		rpc = c
 		shown = false
 		log.Printf("Connected to Discord as user %s.", c.userID)
@@ -327,7 +339,6 @@ func main() {
 			messageBox("Could not remove Horali: "+err.Error(), mbIconError)
 			os.Exit(1)
 		}
-		messageBox(removeText, mbIconInfo)
 		return
 	}
 
