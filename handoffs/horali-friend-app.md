@@ -1,8 +1,8 @@
-Status: active
-Needs user: Make the "with Horali" Discord app and give its Application ID. Pick the default status line.
-Updated: 2026-11-29
+Status: waiting
+Needs user: Make the "with Horali" Discord app, give its Application ID, pick the default status line, the friend's ID. Horaya was offline on 2026-11-29 (web address timed out).
+Updated: 2026-11-29 01:10
 Agent: Claude desktop app, Opus 5.5
-Touches: DiscordBot (Horali/Horaya-Bot): new horali.py, bot.py
+Touches: DiscordBot (Horali/Horaya-Bot): horali.py, bot.py, tests/test_horali.py, README.md
 
 ## Goal and why
 
@@ -11,22 +11,35 @@ They control it with Horaya's `/horali`, the same as `/mystar`. All hard setup s
 
 ## Current state
 
-- Plan written: `docs/plans/2026-11-29-horali-friend-app.md`. No code yet.
+- Horaya: `/horali` and `GET /horali/<id>` are done, tested (8 tests) and pushed. Not deployed (no restart yet).
+- This repo: `horali/` (Go app, `build.mjs`, `README.md`, `FRIEND.md`), `npm run build:horali`, `npm run dry:horali`.
+- Tested on the user's PC with a fake app ID: hidden, install + Run entry, one copy only, uninstall, RPC pipe
+  handshake (Discord answered "Invalid Client ID", as expected). `--dry` against a local Flask copy of horali.py.
+- Repo `.env` has `HORALI_KEY` (generated) and an empty `HORALI_CLIENT_ID`.
 
 ## Next steps
 
-1. Start a fresh session. Follow "Steps for the build session" in the plan.
+1. User gives the Application ID. Put it in `.env` as `HORALI_CLIENT_ID`. Run `npm run build:horali`.
+2. Card test before any deploy: run a local Flask with `horali.register_web` (HORALI_KEY = the `.env` value,
+   HORALI_USERS = 371275541862678528), build with `HORAYA_URL=http://127.0.0.1:5055`, run it, `horali.run(...)` on.
+3. Ask the user, then add to Wispbyte `.env`: `HORALI_KEY`, `HORALI_USERS` (user's ID first), `HORALI_DEFAULT_STATUS`.
+   Restart Horaya. Rebuild with the real `HORAYA_URL`. Test `/horali power:on`, `status`, `power:off`.
+4. Add the friend's ID to `HORALI_USERS`. Send `dist/Horali.exe` and `horali/FRIEND.md`.
+5. When done: remove this file and its line in `HANDOFF.md`; move lasting facts to `HANDOFF.md`.
 
 ## Open problems
 
-- Unsigned `.exe` shows a SmartScreen warning. The friend must click "Run anyway".
+- Unsigned `.exe`: SmartScreen warning; the friend clicks "More info > Run anyway". Antivirus can flag it.
+- The app icon (voice-channel icon) is set by hand; no icon sync.
 
 ## Decisions and lessons (keep)
 
-- No secrets in the `.exe`. Horaya reads Horali's profile with its own bot token.
-- The friend's ID comes from the RPC login, so the friend types nothing.
-- One friend for now; an allow-list (`HORALI_USERS`) makes more friends a one-line change.
+- Go, not Node SEA: Node 26 `.exe` is about 100 MB; Go with `-H windowsgui -s -w` is about 6 MB and hidden.
+- No background reader on the pipe: a sync Windows pipe blocks a write while a read waits. Each call writes and
+  then reads, with a 10 s limit. A ping each tick finds a dead link after a Discord reload.
+- `cmd.exe` does not read Go's `\"` quoting: use `SysProcAttr.CmdLine` for the delete-after-exit command.
+- Settings go in with `-ldflags -X` from `.env`, so the Horaya address and key are not in git.
 
 ## Where to look
 
-- The plan above, `index.js`, `../DiscordBot/mystar.py`, `../DiscordBot/HANDOFF.md`
+- `horali/README.md`, `horali/main.go`, `horali/rpc.go`, `../DiscordBot/horali.py`
