@@ -6,6 +6,7 @@ Repo: github.com/Horali/my-star-activity (private). Read `README.md` for setup.
 ## Active tasks
 
 - First real run on Discord: `handoffs/first-live-run.md`
+- Horali.exe for a friend: `handoffs/horali-friend-app.md`
 
 ## Key facts
 
