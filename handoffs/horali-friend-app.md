@@ -1,5 +1,6 @@
 Status: waiting
-Needs user: Solve the hCaptcha for the "with Horali" app (Chrome, Developer Portal). Paste the Horali lines into the Wispbyte `.env` when the node is back.
+Needs user: OK to stop My Star for a moment (Discord shows only one app card; My Star hides Horali on the user's PC). Paste the Horali lines into the Wispbyte `.env` when the node is back.
+App: "with Horali", ID 1576303556221468762 (in `.env` as HORALI_CLIENT_ID), icon = Horali's avatar. Local test: Horali.exe connected, Horaya local said on, "Card on" with no Discord error, but the profile shows only "with my_star".
 Updated: 2026-11-29 01:30
 Friend ID: 259945602018705408. Default status: "Just vibing" (changeable with /horali status).
 Horaya down: Wispbyte node FREE-EU-RO-15 is offline (their outage). Panel power/console/files do not work until it is back.
