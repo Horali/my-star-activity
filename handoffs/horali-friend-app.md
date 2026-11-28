@@ -34,7 +34,9 @@ They control it with Horaya's `/horali`, the same as `/mystar`. All hard setup s
 - Unsigned `.exe`: SmartScreen warning; the friend clicks "More info > Run anyway". Antivirus can flag it.
 - Discord shows one app card: the one that changed last. On the user's PC, My Star and Claude Code RPC compete.
   Not a problem for the friend.
-- My Star starts with the card off while Horaya is offline (it waits for Horaya's answer).
+- My Star starts with the card off while Horaya is offline (it waits for Horaya's answer). During the outage it
+  runs with a preload that empties HORAYA_URL (card always on, `/mystar` ignored). After Horaya is back,
+  restart it normally with `start-hidden.vbs`.
 
 ## Decisions and lessons (keep)
 
