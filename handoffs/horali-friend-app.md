@@ -1,6 +1,6 @@
 Status: blocked
 Needs user: no. Blocked on Wispbyte: during its incident only "game server ports" take outside connections, and TCP to 14797 times out.
-Updated: 2026-11-29 16:55
+Updated: 2026-11-29 19:20
 Agent: Claude desktop app, Opus 5.5
 Touches: DiscordBot (Horali/Horaya-Bot): horali.py, bot.py, tests/test_horali.py, README.md
 
@@ -18,7 +18,9 @@ They control it with Horaya's `/horali`, the same as `/mystar`. All hard setup s
 - Wispbyte moved Romania servers to a temporary network: IP 143.20.185.206 (old 78.154.103.20 is dead).
   I made the subdomain `horaya.wispbyte.app` (it follows the node). DNS goes through Cloudflare.
 - Repo `.env` HORAYA_URL = `http://horaya.wispbyte.app:14797`. `dist/Horali.exe` is built with it.
-- Local card test passed earlier (card, status, power off). Not tested yet: the `.exe` against live Horaya.
+- 2026-11-29 19:17: full local test passed on the user's profile (install, card "with Horali", power off,
+  uninstall), with a fake Horaya on 127.0.0.1. Not tested yet: the `.exe` against live Horaya.
+- Claude Code RPC (Run entry ClaudeRPC) and My Star both hide the card on the user's PC; stop both for a test.
 - My Star runs with a preload that empties HORAYA_URL (card always on) while Horaya's web port is blocked.
 
 ## Next steps
