@@ -30,6 +30,7 @@ var (
 	clientID  = ""
 	horayaURL = ""
 	horaliKey = ""
+	onlyUser  = "" // the one Discord account that may show the card (empty: any account Horaya allows)
 )
 
 const (
@@ -77,6 +78,9 @@ type horayaState struct {
 
 var httpClient = &http.Client{Timeout: 10 * time.Second}
 
+// errRefused: Horaya does not serve this account (not in HORALI_USERS). The card must go off, not stay as it was.
+var errRefused = errors.New("Horaya does not serve this account")
+
 func askHoraya(userID string) (*horayaState, error) {
 	req, err := http.NewRequest("GET", strings.TrimRight(horayaURL, "/")+"/horali/"+userID, nil)
 	if err != nil {
@@ -88,6 +92,9 @@ func askHoraya(userID string) (*horayaState, error) {
 		return nil, err
 	}
 	defer res.Body.Close()
+	if res.StatusCode == 404 {
+		return nil, errRefused
+	}
 	if res.StatusCode != 200 {
 		return nil, fmt.Errorf("Horaya answered %d", res.StatusCode)
 	}
@@ -242,6 +249,7 @@ var (
 	wantOn      bool
 	lastState   *horayaState
 	lastConnErr string
+	lastUser    string // the Discord account of the last link
 )
 
 func clearOnExit() {
@@ -273,13 +281,27 @@ func step() {
 		rpc = c
 		shown = false
 		log.Printf("Connected to Discord as user %s.", c.userID)
+		if c.userID != lastUser {
+			// Another account logged in (Discord closes the link on an account change).
+			// Forget the old account's state, so its card never shows on this account.
+			lastUser, wantOn, lastState, lastSent, lastRev = c.userID, false, nil, "", -1
+		}
 	} else if !rpc.alive() {
 		dropLink(errors.New("no answer to ping"))
 		return
 	}
 
-	s, err := askHoraya(rpc.userID)
-	if err != nil {
+	if onlyUser != "" && rpc.userID != onlyUser {
+		if wantOn || lastState != nil {
+			log.Printf("User %s is not the Horali account. Card off.", rpc.userID)
+		}
+		wantOn, lastState = false, nil
+	} else if s, err := askHoraya(rpc.userID); errors.Is(err, errRefused) {
+		if wantOn || lastState != nil {
+			log.Printf("Horaya does not serve user %s. Card off.", rpc.userID)
+		}
+		wantOn, lastState = false, nil
+	} else if err != nil {
 		log.Printf("Could not ask Horaya, keeping the card %s: %v", onOff(wantOn), err)
 	} else {
 		if s.On != wantOn {

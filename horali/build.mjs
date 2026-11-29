@@ -1,6 +1,7 @@
 // Builds dist/Horali.exe (a hidden Windows program, about 5 MB). Run: npm run build:horali
 // The settings come from the repo's .env and go into the .exe. None of them is a real secret:
-// HORALI_CLIENT_ID (the "with Horali" app ID), HORAYA_URL, HORALI_KEY (same value as in Horaya's host .env).
+// HORALI_CLIENT_ID (the "with Horali" app ID), HORAYA_URL, HORALI_KEY (same value as in Horaya's host .env),
+// HORALI_ONLY_USER (optional: the one Discord account that may show the card).
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 
@@ -24,6 +25,7 @@ const ldflags = [
   x("clientID", env.HORALI_CLIENT_ID),
   x("horayaURL", env.HORAYA_URL),
   x("horaliKey", env.HORALI_KEY),
+  x("onlyUser", env.HORALI_ONLY_USER || ""),
 ].join(" ");
 execFileSync("go", ["build", "-trimpath", "-ldflags", ldflags, "-o", "../dist/Horali.exe", "."], {
   cwd: new URL(".", import.meta.url),
