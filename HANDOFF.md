@@ -14,6 +14,8 @@ Repo: github.com/Horali/my-star-activity (private). Read `README.md` for setup.
 - Avatar comes from `GET /users/{id}` with the bot token, every `refreshMinutes`.
 - The Discord application name is the card headline. It must be `with my_star`.
 - Never use a user token (selfbot). Never commit `.env`.
+- `OWNER_ID` in `.env`: the card shows only on that account. Discord closes the RPC link on an account switch,
+  and "ready" then gives the new account.
 
 ## Activity Controller
 
@@ -28,6 +30,9 @@ Repo: github.com/Horali/my-star-activity (private). Read `README.md` for setup.
 - Live test passed on the user's profile: install, `/horali power:on`, card, power off, uninstall.
 - On the user's PC, My Star and the Claude Code card (Run entry ClaudeRPC) hide the Horali card: Discord shows the newest card only.
 - Sync Windows pipes block a write while a read waits: no background reader. `cmd.exe` needs `SysProcAttr.CmdLine`.
+- `HORALI_ONLY_USER` in `.env` = the friend's ID (259945602018705408); a Horaya 404 turns the card off.
+  The manifest (`horali.rc` -> `rsrc_windows_amd64.syso`, built with msys2 windres) stops the PCA box.
+- Card text cannot render custom emotes (plain text). Idea, not built: emote as `small_image` from the emoji CDN.
 - To add a friend: add the ID to HORALI_USERS on Wispbyte and restart Horaya. Friend steps: `horali/FRIEND.md`.
 
 ## Where to look
