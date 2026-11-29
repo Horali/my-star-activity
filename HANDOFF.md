@@ -6,7 +6,6 @@ Repo: github.com/Horali/my-star-activity (private). Read `README.md` for setup.
 ## Active tasks
 
 - First real run on Discord: `handoffs/first-live-run.md`
-- Horali.exe for a friend: `handoffs/horali-friend-app.md`
 
 ## Key facts
 
@@ -20,6 +19,16 @@ Repo: github.com/Horali/my-star-activity (private). Read `README.md` for setup.
 
 - `controller-client.mjs` (a copy from DiscordActivityController) checks in at `127.0.0.1:47400` every 2 s.
 - The card shows only when Horaya says on AND the light is green or `none` (no controller). The controller switch sets Horaya's My Star state (`POST /mystar`), so it is one switch with `/mystar`.
+
+## Horali.exe (friend version, done 2026-11-29)
+
+- Go app in `horali/` (about 6 MB, no console). Build: `npm run build:horali` -> `dist/Horali.exe` (never commit).
+  Settings go in with `-ldflags -X` from `.env`: HORALI_CLIENT_ID, HORAYA_URL, HORALI_KEY.
+- HORAYA_URL is `https://horaya.wispbyte.app` (a name, not an IP: Wispbyte IPs change). Horaya side: `../DiscordBot/horali.py`.
+- Live test passed on the user's profile: install, `/horali power:on`, card, power off, uninstall.
+- On the user's PC, My Star and the Claude Code card (Run entry ClaudeRPC) hide the Horali card: Discord shows the newest card only.
+- Sync Windows pipes block a write while a read waits: no background reader. `cmd.exe` needs `SysProcAttr.CmdLine`.
+- To add a friend: add the ID to HORALI_USERS on Wispbyte and restart Horaya. Friend steps: `horali/FRIEND.md`.
 
 ## Where to look
 
