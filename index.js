@@ -7,7 +7,7 @@ import { createControllerClient } from "./controller-client.mjs";
 
 const config = JSON.parse(readFileSync(new URL("./config.json", import.meta.url), "utf8"));
 const ICON_FILE = new URL("./.icon-avatar", import.meta.url);
-const { CLIENT_ID, BOT_TOKEN, FRIEND_ID, HORAYA_URL, MYSTAR_SECRET } = process.env;
+const { CLIENT_ID, BOT_TOKEN, FRIEND_ID, HORAYA_URL, MYSTAR_SECRET, OWNER_ID } = process.env;
 const DRY_RUN = process.argv.includes("--dry");
 const REFRESH_MS = config.refreshMinutes * 60 * 1000;
 const TOGGLE_MS = 15 * 1000;
@@ -146,13 +146,16 @@ await new Promise((resolve) => {
 // more than one program has a card. "none" means no controller runs: the card
 // works alone, as before. "wait" means no answer yet: show nothing for a moment.
 let light = "wait";
-const allowed = () => wantOn && (light === "green" || light === "none");
+// OWNER_ID (optional): the only Discord account that shows the card. Discord closes the link when you switch
+// accounts, and "ready" then tells us the new account, so another account on this PC never gets the card.
+const rightAccount = () => !OWNER_ID || client?.user?.id === OWNER_ID;
+const allowed = () => wantOn && rightAccount() && (light === "green" || light === "none");
 const controller = createControllerClient({
   id: "mystar",
   name: "My Star",
   getState: () => ({
     ownSwitch: wantOn ? "on" : "off",
-    online: connected,
+    online: connected && rightAccount(),
     idle: false,
     showing: shown,
     preview: {
@@ -222,7 +225,7 @@ function newClient() {
     if (c !== client) return;
     connected = true;
     shown = false;
-    console.log("Connected to Discord.");
+    console.log(`Connected to Discord.${rightAccount() ? "" : " This account is not OWNER_ID, so the card stays off."}`);
     await apply();
   });
   c.on("disconnected", () => {
