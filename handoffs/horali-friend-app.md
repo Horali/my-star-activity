@@ -1,5 +1,7 @@
 Status: waiting
-Needs user: When the Wispbyte node is back, paste the 3 Horali lines into the Horaya `.env` (Files tab) and say so.
+Needs user: Paste the 3 Horali lines in Wispbyte Configuration > Environment > Paste, click Import, say so.
+Wispbyte is back on a temporary network: new IP 143.20.185.206:14797 (old IP dead). Web port did not answer yet.
+Update HORAYA_URL in `.env` here (and in the Activity Controller's `horaya.json`), then rebuild Horali.exe.
 Updated: 2026-11-29 01:40
 Agent: Claude desktop app, Opus 5.5
 Touches: DiscordBot (Horali/Horaya-Bot): horali.py, bot.py, tests/test_horali.py, README.md
