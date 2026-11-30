@@ -12,7 +12,9 @@ Repo: github.com/Horali/my-star-activity (private). Read `README.md` for setup.
 - Node 26, ES modules. Library: `@xhayper/discord-rpc` (supports `detailsUrl`, `stateUrl`, `largeImageUrl`).
 - `index.js`: reads `.env` (CLIENT_ID, BOT_TOKEN, FRIEND_ID) and `config.json`.
 - Avatar comes from `GET /users/{id}` with the bot token, every `refreshMinutes`.
-- The Discord application name is the card headline. It must be `with my_star`.
+- The Discord application name is the card headline: `with Mio` (renamed by hand in the Developer Portal).
+- Card layout (both cards): name line = username, button = display name. Horaya swaps the two
+  profile fields for Horali.exe (`horali.py` ProfileCache), so no new exe was needed.
 - Never use a user token (selfbot). Never commit `.env`.
 - `OWNER_ID` in `.env`: the card shows only on that account. Discord closes the RPC link on an account switch,
   and "ready" then gives the new account.
