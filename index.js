@@ -110,6 +110,7 @@ async function checkToggle() {
 function buildActivity() {
   return {
     type: 0, // "Playing" -> the card reads "Playing <app name>", e.g. "Playing with my_star"
+    name: `with ${friend.displayName}`, // the headline; Discord uses it over the app name (tested 2026-12-01)
     details: friend.username, // name line = username, button = display name ("my_star" / "View Mio's profile")
     detailsUrl: profileUrl,
     state: status || config.state,
@@ -159,7 +160,7 @@ const controller = createControllerClient({
     idle: false,
     showing: shown,
     preview: {
-      headline: "Playing with Mio",
+      headline: `Playing with ${friend.displayName}`,
       details: friend.username || "",
       state: status || config.state || "",
       image: friend.avatar || "",
