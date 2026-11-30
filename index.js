@@ -110,7 +110,7 @@ async function checkToggle() {
 function buildActivity() {
   return {
     type: 0, // "Playing" -> the card reads "Playing <app name>", e.g. "Playing with my_star"
-    details: friend.displayName,
+    details: friend.username, // name line = username, button = display name ("my_star" / "View Mio's profile")
     detailsUrl: profileUrl,
     state: status || config.state,
     stateUrl: profileUrl,
@@ -120,7 +120,7 @@ function buildActivity() {
     smallImageKey: config.smallImage || undefined,
     smallImageText: config.smallImageText || undefined,
     startTimestamp: startedAt,
-    buttons: [{ label: `View ${friend.username}'s profile`.slice(0, 32), url: profileUrl }],
+    buttons: [{ label: `View ${friend.displayName}'s profile`.slice(0, 32), url: profileUrl }],
   };
 }
 
@@ -159,8 +159,8 @@ const controller = createControllerClient({
     idle: false,
     showing: shown,
     preview: {
-      headline: "Playing with my_star",
-      details: friend.displayName || "",
+      headline: "Playing with Mio",
+      details: friend.username || "",
       state: status || config.state || "",
       image: friend.avatar || "",
     },
