@@ -20,6 +20,9 @@ Repo: github.com/Horali/my-star-activity (private). Read `README.md` for setup.
 - `OWNER_ID` in `.env`: the card shows only on that account. Discord closes the RPC link on an account switch,
   and "ready" then gives the new account.
 
+- Send the card ONCE per connect. A second send (the old startup `resend` flag) removed the voice list icon
+  (fixed 2026-12-12). Re-sends on a real change are fine.
+
 ## Activity Controller
 
 - `controller-client.mjs` (a copy from DiscordActivityController) checks in at `127.0.0.1:47400` every 2 s.

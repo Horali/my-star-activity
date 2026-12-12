@@ -254,6 +254,7 @@ await fetchFriend();
 await syncAppIcon();
 await checkToggle();
 console.log(`Toggle: ${wantOn ? "on" : "off"}`);
+resend = false; // the first card is sent on connect; do not send it twice
 controller.start();
 
 setInterval(async () => {
