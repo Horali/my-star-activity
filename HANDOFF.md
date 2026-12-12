@@ -12,8 +12,8 @@ Repo: github.com/Horali/my-star-activity (private). Read `README.md` for setup.
 - Node 26, ES modules. Library: `@xhayper/discord-rpc` (supports `detailsUrl`, `stateUrl`, `largeImageUrl`).
 - `index.js`: reads `.env` (CLIENT_ID, BOT_TOKEN, FRIEND_ID) and `config.json`.
 - Avatar comes from `GET /users/{id}` with the bot token, every `refreshMinutes`.
-- Headline: the app name. Do NOT send the activity `name` field: it hides the small icon in the voice list
-  (tested 2026-12-12: removed `name`, icon came back). Same for Horali.exe.
+- Headline: the activity `name` field (`with <display name>`). Discord uses it over the app name. It does NOT hide the
+  voice list icon (tested 2026-12-12). The icon loss came from a double send (see below). Horali.exe does not send `name`.
 - Card layout (both cards): name line = username, button = display name. Horaya swaps the two
   profile fields for Horali.exe (`horali.py` ProfileCache), so no new exe was needed.
 - Never use a user token (selfbot). Never commit `.env`.
