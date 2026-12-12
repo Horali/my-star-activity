@@ -24,7 +24,7 @@ Repo: github.com/Horali/my-star-activity (private). Read `README.md` for setup.
   (fixed 2026-12-12). Re-sends on a real change are fine.
 
 - The voice list tooltip ("Playing ...") shows the Discord APP name, not the card `name`. The API cannot change an app name,
-  so it is set by hand in the Developer Portal (now "with Anastasya", 2026-12-12). Change it there if the display name changes.
+  so it is set by hand in the Developer Portal (now "with my_star", the stable username, 2026-12-12). The card headline follows the display name by itself.
 
 ## Activity Controller
 
