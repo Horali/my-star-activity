@@ -23,6 +23,9 @@ Repo: github.com/Horali/my-star-activity (private). Read `README.md` for setup.
 - Send the card ONCE per connect. A second send (the old startup `resend` flag) removed the voice list icon
   (fixed 2026-12-12). Re-sends on a real change are fine.
 
+- The voice list tooltip ("Playing ...") shows the Discord APP name, not the card `name`. The API cannot change an app name,
+  so it is set by hand in the Developer Portal (now "with Anastasya", 2026-12-12). Change it there if the display name changes.
+
 ## Activity Controller
 
 - `controller-client.mjs` (a copy from DiscordActivityController) checks in at `127.0.0.1:47400` every 2 s.
